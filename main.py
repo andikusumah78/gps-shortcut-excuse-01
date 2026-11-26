@@ -9,12 +9,12 @@ and byte-identical on repeated runs.
 import os
 
 LINE = (
-    "The map said shortcut, so I took it. The map was printed in 2009, "
+    "The map swore that road was a shortcut. It was printed in 2009, "
     "before the lake moved in, and I never argue with paper."
 )
 
 
-def check_line(line: str) -> str:
+def validate_line(line: str) -> str:
     """Validate the entry line: a single line of 1-200 characters."""
     text = line.strip()
     if not 1 <= len(text) <= 200:
@@ -25,7 +25,7 @@ def check_line(line: str) -> str:
 
 
 def main() -> None:
-    entry = check_line(LINE)
+    entry = validate_line(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(entry + "\n")
